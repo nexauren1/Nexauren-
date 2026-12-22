@@ -12,11 +12,13 @@ test("Wrangler deploys the existing Nexauren module Worker", () => {
   assert.equal(config.name, "nexauren");
   assert.equal(config.main, "src/index.js");
   assert.match(config.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.deepEqual(config.routes, [{ pattern: "nexaurenstory.com", custom_domain: true }]);
 });
 
 test("English homepage serves the Nexauren hub", async () => {
   const response = await get("/");
   assert.equal(response.status, 200);
+  assert.equal(response.headers.get("location"), null, "the apex must serve the Hub directly, not redirect to Tools");
   assert.match(response.headers.get("content-type"), /text\/html/);
   assert.match(await response.text(), /AN INDEPENDENT DIGITAL ECOSYSTEM/);
 });
