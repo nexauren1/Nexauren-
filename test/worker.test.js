@@ -58,3 +58,28 @@ test("unsupported methods return 405", async () => {
   const response = await worker.fetch(new Request("https://nexaurenstory.com/", { method: "POST" }));
   assert.equal(response.status, 405);
 });
+
+test("the app directory lists the four published Android apps", async () => {
+  const response = await get("/apps/");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const link of [
+    "https://apkpure.com/qr-studio-qr-code-barcode/com.nexauren.qr_studio",
+    "https://apkpure.com/archiver-file-manager/com.nexauren.archiver",
+    "https://apkpure.com/music-player/com.nexauren.musicplayer2",
+    "https://apkpure.com/p/com.nexauren.imagetools"
+  ]) assert.ok(html.includes(link), link);
+});
+
+test("the hub navigation links to the connected Nexauren sites", async () => {
+  const response = await get("/");
+  const html = await response.text();
+  for (const link of [
+    "https://tools.nexaurenstory.com/",
+    "https://business.nexaurenstory.com/",
+    "https://artist.nexaurenstory.com/",
+    "https://marketplace.nexaurenstory.com/",
+    "https://pt.nexaurenstory.com/",
+    "https://en.nexaurenstory.com/"
+  ]) assert.ok(html.includes(link), link);
+});
