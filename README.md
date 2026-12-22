@@ -4,13 +4,22 @@ The root-domain hub for the Nexauren digital ecosystem.
 
 ## Cloudflare Worker
 
+- **Worker name:** `nexauren` (keep this exact name to preserve the existing service)
 - **Entry point:** `src/index.js`
 - **Runtime:** Cloudflare Workers Module Worker
 - **Dependencies:** none
 - **Bindings/secrets:** none required by the current hub
 - **Primary domain:** `https://nexaurenstory.com`
 
-The Worker serves the website directly and includes its CSS, favicon and page content. It does not require a build step or external frontend framework.
+The Worker serves the website directly and includes its CSS, favicon and page content. It does not require a frontend build step or external framework. The `wrangler.jsonc` file explicitly tells Wrangler to deploy the module Worker rather than trying to upload a static-assets directory.
+
+### Cloudflare Git build settings
+
+- **Root directory:** leave empty (repository root)
+- **Build command:** leave empty
+- **Deploy command:** `npx wrangler deploy`
+
+Do not set `npm run build` as the Cloudflare build command. The npm scripts are for local validation and testing; Wrangler deploys the Worker using `wrangler.jsonc`.
 
 ## Routes
 
@@ -46,15 +55,9 @@ Technical routes:
 
 ## Validation
 
-Run `npm run check` to validate the Worker syntax and `npm test` to exercise the main routes with Node.js 22 or later. The GitHub Actions workflow runs both checks on pushes to `main` and pull requests.
+Run `npm run check` to validate the Worker syntax and `npm test` to exercise the main routes with Node.js 22 or later. The GitHub Actions workflow runs both checks on pushes to `main` and pull requests, including a check that Wrangler still targets the `nexauren` Worker and `src/index.js` entry point.
 
-Both `src/index.js` and the root `index.js` alias point to the same Worker implementation.
-
-## Publishing
-
-The repository was intentionally kept dependency-free. Configure the existing Cloudflare Worker deployment to use `src/index.js` as its entry point. Keep the current Worker name and domain route: changing the Worker name can detach the existing root-domain route.
-
-If the Cloudflare Git integration already targets this repository and this entry point, commits to `main` can be deployed by that integration. Confirm the deployment status in Cloudflare before treating a new version as live.
+The root `index.js` alias also points to the same Worker implementation for compatibility.
 
 ## Accuracy and project status
 
