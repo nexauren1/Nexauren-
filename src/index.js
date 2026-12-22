@@ -5,6 +5,7 @@ const LINKS = {
   tools: "https://tools.nexaurenstory.com/",
   business: "https://business.nexaurenstory.com/",
   artist: "https://artist.nexaurenstory.com/",
+  discover: "https://discover.nexaurenstory.com/",
   marketplace: "https://marketplace.nexaurenstory.com/",
   pt: "https://pt.nexaurenstory.com/",
   en: "https://en.nexaurenstory.com/",
@@ -416,6 +417,7 @@ function layout(lang, key, title, description, body) {
     [LINKS.tools, lang === "pt" ? "Ferramentas Online" : "Online Tools"],
     [LINKS.business, "Business Studio"],
     [LINKS.artist, "Nexauren Artist"],
+    [LINKS.discover, lang === "pt" ? "Discover (em pausa)" : "Discover (paused)"],
     [LINKS.marketplace, "Marketplace"],
     [LINKS.en, lang === "pt" ? "Blog em Inglês" : "English Blog"],
     [LINKS.pt, lang === "pt" ? "Blog em Português" : "Portuguese Blog"]
