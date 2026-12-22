@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker from "../src/index.js";
+
+async function get(path) {
+  return worker.fetch(new Request("https://nexaurenstory.com" + path));
+}
+
+test("English homepage serves the Nexauren hub", async () => {
+  const response = await get("/");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /text\/html/);
+  assert.match(await response.text(), /AN INDEPENDENT DIGITAL ECOSYSTEM/);
+});
+
+test("Portuguese homepage is available", async () => {
+  const response = await get("/pt/");
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /UM ECOSSISTEMA DIGITAL INDEPENDENTE/);
+});
+
+test("institutional and legal routes are available", async () => {
+  for (const path of ["/about/", "/ecosystem/", "/apps/", "/roadmap/", "/faq/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/pt/privacidade/", "/pt/termos/"]) {
+    const response = await get(path);
+    assert.equal(response.status, 200, path);
+  }
+});
+
+test("robots, sitemap and favicon are served", async () => {
+  const robots = await get("/robots.txt");
+  assert.equal(robots.status, 200);
+  assert.match(await robots.text(), /Sitemap:/);
+
+  const sitemap = await get("/sitemap.xml");
+  assert.equal(sitemap.status, 200);
+  assert.match(await sitemap.text(), /<urlset/);
+
+  const icon = await get("/favicon.svg");
+  assert.equal(icon.status, 200);
+  assert.match(icon.headers.get("content-type"), /image\/svg\+xml/);
+});
+
+test("unknown paths return a branded 404", async () => {
+  const response = await get("/this-page-does-not-exist/");
+  assert.equal(response.status, 404);
+  assert.match(await response.text(), /could not be found/);
+});
+
+test("unsupported methods return 405", async () => {
+  const response = await worker.fetch(new Request("https://nexaurenstory.com/", { method: "POST" }));
+  assert.equal(response.status, 405);
+});
