@@ -44,6 +44,12 @@ Technical routes:
 - `/favicon.svg`
 - `/.well-known/security.txt`
 
+## Validation
+
+Run `npm run check` to validate the Worker syntax and `npm test` to exercise the main routes with Node.js 22 or later. The GitHub Actions workflow runs both checks on pushes to `main` and pull requests.
+
+Both `src/index.js` and the root `index.js` alias point to the same Worker implementation.
+
 ## Publishing
 
 The repository was intentionally kept dependency-free. Configure the existing Cloudflare Worker deployment to use `src/index.js` as its entry point. Keep the current Worker name and domain route: changing the Worker name can detach the existing root-domain route.
