@@ -11,13 +11,13 @@ test("Wrangler deploys the existing Nexauren module Worker", () => {
   const config = JSON.parse(readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8"));
   assert.equal(config.name, "nexauren");
   assert.equal(config.main, "src/index.js");
-  assert.match(config.compatibility_date, /^\\d{4}-\\d{2}-\\d{2}$/);
+  assert.match(config.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
 });
 
 test("English homepage serves the Nexauren hub", async () => {
   const response = await get("/");
   assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type"), /text\\/html/);
+  assert.match(response.headers.get("content-type"), /text\/html/);
   assert.match(await response.text(), /AN INDEPENDENT DIGITAL ECOSYSTEM/);
 });
 
@@ -45,7 +45,7 @@ test("robots, sitemap and favicon are served", async () => {
 
   const icon = await get("/favicon.svg");
   assert.equal(icon.status, 200);
-  assert.match(icon.headers.get("content-type"), /image\\/svg\\+xml/);
+  assert.match(icon.headers.get("content-type"), /image\/svg\+xml/);
 });
 
 test("unknown paths return a branded 404", async () => {
