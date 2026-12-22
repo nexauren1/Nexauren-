@@ -106,7 +106,6 @@ const AREAS = {
     { icon: "♫", name: "Artist", tag: "Available", status: "active", desc: "Creative and production tools for music creators, producers and independent artists.", url: LINKS.artist, cta: "Open Nexauren Artist" },
     { icon: "◇", name: "Marketplace", tag: "Available", status: "active", desc: "Explore digital products and resources from the Nexauren ecosystem.", url: LINKS.marketplace, cta: "Visit Marketplace" },
     { icon: "⌕", name: "Discover", tag: "On pause", status: "paused", desc: "A discovery and sharing project. Public access is paused while the project is being reviewed." },
-    { icon: "✈", name: "Paper Plane", tag: "Android app", status: "active", desc: "An Android communication app built around sending digital paper messages and discovering connections.", url: LINKS.paperPlane, cta: "View app listing" }
   ],
   pt: [
     { icon: "✦", name: "Ferramentas Online", tag: "Disponível", status: "active", desc: "Utilitários no navegador para tarefas do dia a dia, desde geradores rápidos a ferramentas práticas.", url: LINKS.tools, cta: "Abrir ferramentas" },
@@ -116,7 +115,6 @@ const AREAS = {
     { icon: "♫", name: "Artist", tag: "Disponível", status: "active", desc: "Ferramentas criativas e de produção para músicos, produtores e artistas independentes.", url: LINKS.artist, cta: "Abrir Nexauren Artist" },
     { icon: "◇", name: "Marketplace", tag: "Disponível", status: "active", desc: "Explora produtos digitais e recursos do ecossistema Nexauren.", url: LINKS.marketplace, cta: "Visitar Marketplace" },
     { icon: "⌕", name: "Discover", tag: "Em pausa", status: "paused", desc: "Um projeto de descoberta e partilha. O acesso público está em pausa enquanto o projeto é revisto." },
-    { icon: "✈", name: "Paper Plane", tag: "Aplicação Android", status: "active", desc: "Uma aplicação Android de comunicação baseada no envio de mensagens em formato de aviões de papel digitais.", url: LINKS.paperPlane, cta: "Ver página da aplicação" }
   ]
 };
 
